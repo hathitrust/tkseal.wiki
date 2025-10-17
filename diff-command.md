@@ -1,21 +1,25 @@
-The tkseal diff PATH command is used to show the difference between the local plain_secrets.json file and the current Opaque Kubernetes secrets associated with a Tanka environment path. The underlying workflow for this command relies on three primary modules: Configuration, SecretState, and Diff.
-Based on the implementation plan detailed in the sources, here is a MindMap outlining the workflow and features of the tkseal diff command:
-MindMap: Workflow and Features of tkseal diff PATH
-Central Topic: tkseal diff PATH
-• Primary Goal: Shows what changes would be applied in the Kubernetes cluster based on the local plain_secrets.json file.
+The tkseal `diff PATH` command is used to show the difference between the local `plain_secrets.json` file and the current Opaque Kubernetes secrets associated with `a Tanka environment path`. The underlying workflow for this command relies on three primary modules: 
+
+* Configuration, 
+* SecretState
+* Diff
+
+Based on the implementation plan detailed in the sources, here is the workflow and features of the `tkseal diff` command:
+
+• **Primary Goal**: Shows what changes would be applied in the Kubernetes cluster based on the local plain_secrets.json file.
 
 --------------------------------------------------------------------------------
-Branch 1: Initialization & Prerequisites (CLI Integration)
-• Input Handling:
+**Branch 1**: Initialization & Prerequisites (CLI Integration)
+• _Input Handling_:
     ◦ Requires a PATH argument (the path to the Tanka environment directory).
-• Dependency Check:
+• _Dependency Check_:
     ◦ Must verify the existence of required CLI dependencies:
-        ▪ kubectl.
-        ▪ Grafana Tanka (tk).
-        ▪ kubeseal.
+        ▪ `kubectl.`
+        ▪ `Grafana Tanka (tk).`
+        ▪ `kubeseal.`
     ◦ If dependencies are missing, an error is raised, and the user is advised to run tkseal ready.
-• User Notification:
-    ◦ Prints an informational message to the user: "This shows what would change in the cluster based on 'plain_secrets.json'".
+• `User Notification`:
+    ◦ Prints an informational message to the user: "This shows what would change in the cluster based on `plain_secrets.json`".
 
 --------------------------------------------------------------------------------
 Branch 2: Secret State Management (SecretState Module)
