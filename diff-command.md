@@ -22,20 +22,42 @@ Based on the implementation plan detailed in the sources, here is the workflow a
     ◦ Prints an informational message to the user: "This shows what would change in the cluster based on `plain_secrets.json`".
 
 --------------------------------------------------------------------------------
-Branch 2: Secret State Management (SecretState Module)
-• Purpose: Coordinates state between local files and the Kubernetes cluster.
-• Path Normalization:
+**Branch 2**: Secret State Management (SecretState Module)
+• **Purpose**: Coordinates state between local files and the Kubernetes cluster.
+• _Path Normalization_:
     ◦ Normalizes the input path (e.g., removes trailing slashes or .jsonnet extensions).
-• Local File Access (Source of Changes):
-    ◦ Defines the path to plain_secrets.json.
-    ◦ Reads plain_secrets content from the file.
-    ◦ Feature: Returns an empty string if plain_secrets.json is missing.
+• _Local File Access (Source of Changes)_:
+    ◦ Defines the path to `plain_secrets.json`.
+    ◦ Reads `plain_secrets` content from the file.
+    ◦ Feature: Returns an empty string if `plain_secrets.json` is missing.
 • Cluster Access (Target State):
-    ◦ Retrieves kube_secrets (Opaque Kubernetes secrets) by calling Secrets.for_tk_env.
+    ◦ Retrieves kube_secrets (Opaque Kubernetes secrets) by calling `Secrets.for_tk_env`.
     ◦ Converts the retrieved secrets into a JSON string format.
 • Environment Context Delegation:
     ◦ Retrieves the Kubernetes context from the Tanka environment.
     ◦ Retrieves the Kubernetes namespace from the Tanka environment.
+
+e.g. Run `tk status .` and see how looks the output
+`Context: {cluster_name}
+Cluster: {cluster_name}
+Environment:
+  APIServer: https://{cluster}.kubernetes.hathitrust.org
+  ApplyStrategy: server
+  ContextNames: []
+  DiffStrategy: server
+  ExpectVersions: map[Tanka:]
+  ExportJsonnetImplementation: 
+  InjectLabels: false
+  Namespace: {namespace_name}
+  ResourceDefaults: map[Annotations:map[] Labels:map[]]
+  TankaEnvLabelFromFields: []
+Resources:
+  NAMESPACE            OBJECTSPEC
+  {namespace_name}    ConfigMap/{config_1}
+  {namespace_name}    PersistentVolumeClaim/{condif_1_persVol}
+  {namespace_name}    Service/{service_1}
+  {namespace_name}    Deployment/{deployment_1}
+  {namespace_name}    SealedSecret/{service_1_sealedSecret}`
 
 --------------------------------------------------------------------------------
 Branch 3: Comparison & Output Features (Diff Module)
