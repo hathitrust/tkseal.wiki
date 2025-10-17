@@ -21,6 +21,9 @@ Based on the implementation plan detailed in the sources, here is the workflow a
 * _User Notification_:
     * Prints an informational message to the user: "This shows what would change in the cluster based on `plain_secrets.json`".
 
+<img width="1154" height="359" alt="image" src="https://github.com/user-attachments/assets/8248cf5f-a013-4001-8373-4eaae38fb6ee" />
+
+
 --------------------------------------------------------------------------------
 **Branch 2**: Secret State Management (**SecretState Module**)
 * **Purpose**: Coordinates state between local files and the Kubernetes cluster.
