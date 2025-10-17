@@ -9,7 +9,7 @@ Based on the implementation plan detailed in the sources, here is the workflow a
 • **Primary Goal**: Shows what changes would be applied in the Kubernetes cluster based on the local plain_secrets.json file.
 
 --------------------------------------------------------------------------------
-**Branch 1**: Initialization & Prerequisites (CLI Integration)
+**Branch 1**: Initialization & Prerequisites (**CLI Integration**)
 * _Input Handling_:
     ◦ Requires a PATH argument (the path to the Tanka environment directory).
 * _Dependency Check_:
@@ -22,7 +22,7 @@ Based on the implementation plan detailed in the sources, here is the workflow a
     * Prints an informational message to the user: "This shows what would change in the cluster based on `plain_secrets.json`".
 
 --------------------------------------------------------------------------------
-**Branch 2**: Secret State Management (SecretState Module)
+**Branch 2**: Secret State Management (**SecretState Module**)
 * **Purpose**: Coordinates state between local files and the Kubernetes cluster.
  * _Path Normalization_:
     * Normalizes the input path (e.g., removes trailing slashes or .jsonnet extensions).
@@ -60,18 +60,18 @@ e.g. Run `tk status .` and see how looks the output
 >   {namespace_name}    SealedSecret/{service_1_sealedSecret}```
 
 --------------------------------------------------------------------------------
-Branch 3: Comparison & Output Features (Diff Module)
-• Core Function: Compares two text strings (secrets) and displays differences.
-• Primary Comparison Mode (plain()):
-    ◦ This is the mode executed by tkseal diff PATH.
-    ◦ Comparison Direction: Shows changes that would be made to the cluster by the local plain secrets.
-    ◦ Input Order: Compares secret_state.kube_secrets (as from_text) against secret_state.plain_secrets (as to_text).
-    ◦ Visualization: Generates a unified diff using difflib.unified_diff.
-    ◦ Feature: Specifically shows additions (+) when comparing the cluster state to the local file.
-• Output Handling:
+**Branch 3**: Comparison & Output Features (**Diff Module**)
+* _Core Function_: Compares two text strings (secrets) and displays differences.
+* _Primary Comparison Mode_ (plain()):
+    * This is the mode executed by `tkseal diff PATH`.
+    * _Comparison Direction_: Shows changes that would be made to the cluster by the local plain secrets.
+    * _Input Order_: Compares `secret_state.kube_secrets` (as from_text) against `secret_state.plain_secrets` (as to_text).
+    * _Visualization_: Generates a unified diff using `difflib.unified_diff`.
+    * _Feature_: Specifically shows additions (+) when comparing the cluster state to the local file.
+* **Output Handling**:
     ◦ Feature: No Differences Message: If the generated diff is empty, it prints the message: "No differences".
-• Secondary Comparison Mode (Internal Feature: pull()):
-    ◦ Although not the primary function of tkseal diff in the CLI, the Diff module supports a reverse comparison.
-    ◦ Comparison Direction: Shows changes that pulling Kubernetes secrets into the local plain_secrets.json would make.
-    ◦ Input Order: Compares secret_state.plain_secrets (as from_text) against secret_state.kube_secrets (as to_text).
-    ◦ Visualization: Specifically shows removals (-) when the local file differs from the cluster secrets in this mode
+* _Secondary Comparison Mode_ (Internal Feature: pull()):
+    * Although not the primary function of `tkseal diff` in the CLI, the Diff module supports a reverse comparison.
+    * Comparison Direction: Shows changes that pulling Kubernetes secrets into the local `plain_secrets.json` would make.
+    * Input Order: Compares `secret_state.plain_secrets` (as from_text) against `secret_state.kube_secrets` (as to_text).
+    * Visualization: Specifically shows removals (-) when the local file differs from the cluster secrets in this mode
