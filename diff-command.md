@@ -62,6 +62,8 @@ e.g. Run `tk status .` and see how looks the output
 >   {namespace_name}    Deployment/{deployment_1}
 >   {namespace_name}    SealedSecret/{service_1_sealedSecret}```
 
+<img width="1027" height="336" alt="image" src="https://github.com/user-attachments/assets/dfc06d57-7881-4b51-8697-de358a3eb008" />
+
 --------------------------------------------------------------------------------
 **Branch 3**: Comparison & Output Features (**Diff Module**)
 * _Core Function_: Compares two text strings (secrets) and displays differences.
