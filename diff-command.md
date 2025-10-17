@@ -14,12 +14,12 @@ Based on the implementation plan detailed in the sources, here is the workflow a
     ◦ Requires a PATH argument (the path to the Tanka environment directory).
 * _Dependency Check_:
    * Must verify the existence of required CLI dependencies:
-        ▪ `kubectl.`
-        ▪ `Grafana Tanka (tk).`
-        ▪ `kubeseal.`
+        * `kubectl.`
+        * `Grafana Tanka (tk).`
+        * `kubeseal.`
     ◦ If dependencies are missing, an error is raised, and the user is advised to run tkseal ready.
 * _User Notification_:
-    ◦ Prints an informational message to the user: "This shows what would change in the cluster based on `plain_secrets.json`".
+    * Prints an informational message to the user: "This shows what would change in the cluster based on `plain_secrets.json`".
 
 --------------------------------------------------------------------------------
 **Branch 2**: Secret State Management (SecretState Module)
