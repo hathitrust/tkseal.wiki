@@ -80,3 +80,5 @@ e.g. Run `tk status .` and see how looks the output
     * Comparison Direction: Shows changes that pulling Kubernetes secrets into the local `plain_secrets.json` would make.
     * Input Order: Compares `secret_state.plain_secrets` (as from_text) against `secret_state.kube_secrets` (as to_text).
     * Visualization: Specifically shows removals (-) when the local file differs from the cluster secrets in this mode
+
+<img width="989" height="342" alt="image" src="https://github.com/user-attachments/assets/177ef2eb-7820-4cbb-98ab-1c88bda084fd" />
