@@ -38,7 +38,7 @@ Based on the implementation plan detailed in the sources, here is the workflow a
     ◦ Retrieves the Kubernetes namespace from the Tanka environment.
 
 e.g. Run `tk status .` and see how looks the output
-> `Context: {cluster_name}
+> ```Context: {cluster_name}
 > Cluster: {cluster_name}
 > Environment:
 >   APIServer: https://{cluster}.kubernetes.hathitrust.org
@@ -57,7 +57,7 @@ e.g. Run `tk status .` and see how looks the output
 >   {namespace_name}    PersistentVolumeClaim/{condif_1_persVol}
 >   {namespace_name}    Service/{service_1}
 >   {namespace_name}    Deployment/{deployment_1}
->   {namespace_name}    SealedSecret/{service_1_sealedSecret}`
+>   {namespace_name}    SealedSecret/{service_1_sealedSecret}```
 
 --------------------------------------------------------------------------------
 Branch 3: Comparison & Output Features (Diff Module)
