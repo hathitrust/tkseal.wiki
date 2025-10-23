@@ -37,10 +37,10 @@ Based on the implementation plan detailed in the sources, here is the workflow a
     * Retrieves kube_secrets (Opaque Kubernetes secrets) by calling `Secrets.for_tk_env`.
     * Converts the retrieved secrets into a JSON string format.
 • _Environment Context Delegation_:
-    ◦ Retrieves the Kubernetes context from the Tanka environment.
-    ◦ Retrieves the Kubernetes namespace from the Tanka environment.
+    * Retrieves the Kubernetes context from the Tanka environment.
+    * Retrieves the Kubernetes namespace from the Tanka environment.
 
-e.g. Run `tk status .` and see how looks the output
+e.g. Run `tk status .` and see what looks the output like
 > ```Context: {cluster_name}
 > Cluster: {cluster_name}
 > Environment:
@@ -74,7 +74,7 @@ e.g. Run `tk status .` and see how looks the output
     * _Visualization_: Generates a unified diff using `difflib.unified_diff`.
     * _Feature_: Specifically shows additions (+) when comparing the cluster state to the local file.
 * **Output Handling**:
-    ◦ Feature: No Differences Message: If the generated diff is empty, it prints the message: "No differences".
+    * Feature: No Differences Message: If the generated diff is empty, it prints the message: "No differences".
 * _Secondary Comparison Mode_ (Internal Feature: pull()):
     * Although not the primary function of `tkseal diff` in the CLI, the Diff module supports a reverse comparison.
     * Comparison Direction: Shows changes that pulling Kubernetes secrets into the local `plain_secrets.json` would make.
